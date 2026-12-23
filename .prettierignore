@@ -1,6 +1,14 @@
 core/fixtures/*
-webapp/.playwright
-webapp/.plunder
-webapp/dist
-pnpm-lock.yaml
 
+webapp/active/.playwright
+webapp/active/dist
+
+webapp/model/lib_js
+webapp/model/lib_types
+
+webapp/report/.playwright
+webapp/report/.plunder
+webapp/report/.test-plunder
+webapp/report/dist
+
+pnpm-lock.yaml

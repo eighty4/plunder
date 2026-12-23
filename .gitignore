@@ -3,15 +3,8 @@ node_modules
 cli/lib_js
 cli/lib_types
 cli/webapp
-cli/README.md
 cli/tsconfig.tsbuildinfo
 
 core/lib_js
 core/lib_types
 core/tsconfig.tsbuildinfo
-
-webapp/.plunder
-
-.DS_Store
-
-.idea

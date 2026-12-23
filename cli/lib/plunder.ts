@@ -25,8 +25,9 @@ const knownOpts: Record<string, any> = {
     ['booty-port']: [Boolean, Number],
     // path to a js or ts module to setup the page before each capture
     ['capture-hook']: String,
-    // whether to parse css and capture screenshots on css breakpoints
-    ['css-breakpoints']: Boolean,
+    // whether to parse css for media queries and capture screenshots
+    // on css breakpoints
+    ['media-queries']: Boolean,
     // launch the webapp as an active capture ui with a ws api
     ui: Boolean,
 
@@ -157,10 +158,10 @@ if (parsed.help) {
 } else {
     await captureScreenshotsCommand(
         {
-            breakpoints: parsed['css-breakpoints'] === true,
             browser: parsed['browser'] ?? 'chromium',
             captureHook: parsed['capture-hook'],
             deviceQueries: parsed['device']?.length ? parsed['device'] : [],
+            mediaQueries: parsed['media-queries'] === true,
             modernDevices: parsed['modern-devices'] === true,
             outDir: parsed['out'] || parsed['out-dir'],
             headless: parsed['not-headless'] !== true,
@@ -180,7 +181,7 @@ function helpPrint(): never {
 
     if (mode === null) {
         console.log(`${sectionHeader('Capturing screenshots:')}
-  ${ansi.bold('plunder')} --css-breakpoints --out-dir web_qa URL...
+  ${ansi.bold('plunder')} --media-queries --out-dir web_qa URL...
   ${ansi.bold('plunder')} --device iPhone --out-dir web_qa URL...
   ${ansi.bold('plunder')} --modern-devices --out-dir web_qa URL...
 ${sectionHeader('Listing devices:')}
@@ -209,7 +210,7 @@ Use a webapp UI to command screenshot capturing.
 }
  Plunder CSS and capture screenshots around media query breakpoints.
 
-    ${ansi.bold('plunder')} [OPTIONS] ${ansi.bold('--css-breakpoints')} URL...
+    ${ansi.bold('plunder')} [OPTIONS] ${ansi.bold('--media-queries')} URL...
 
  Capture screenshots emulating a selection of modern phones and tablets.
 
@@ -225,7 +226,7 @@ Use a webapp UI to command screenshot capturing.
         ${ansi.bold('--[no-]booty-port')}        Port to open HTTP server for web report [default: 7979]
         ${ansi.bold('--capture-hook')}           Path to a script ran before each screenshot capture
         ${ansi.bold('--no-confirm-install')}     Skip confirming Playwright browser installs
-        ${ansi.bold('--css-breakpoints')}        Parse CSS and capture screenshots on media query breakpoints
+        ${ansi.bold('--media-queries')}          Parse CSS and capture screenshots on media query breakpoints
     ${ansi.bold('-d')}, ${ansi.bold('--device')} <DEVICE>        Device name patterns to use for screenshot capturing
         ${ansi.bold('--modern-devices')}         Emulate modern devices for screenshot capture
         ${ansi.bold('--not-headless')}           Launch browser as a GUI application

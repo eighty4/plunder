@@ -2,10 +2,10 @@ export const BrowserEngineValues = ['chromium', 'firefox', 'webkit'] as const
 
 export type BrowserEngine = (typeof BrowserEngineValues)[number]
 
-export interface BrowserOptions {
+export type BrowserOptions = {
     deviceScaleFactor?: number
     viewport?: {
-        height: number
-        width: number
+        height?: number
+        width?: number
     }
 }

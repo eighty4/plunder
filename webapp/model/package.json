@@ -1,0 +1,23 @@
+{
+  "name": "@eighty4/plunder-webapp-model",
+  "private": true,
+  "version": "0.0.6",
+  "author": "Adam McKee <adam.be.g84d@gmail.com>",
+  "repository": "https://github.com/eighty4/plunder",
+  "homepage": "https://eighty4.tech",
+  "description": "Webapp models for Plunder",
+  "license": "BSD-2-Clause",
+  "type": "module",
+  "exports": {
+    ".": {
+      "bun": "./lib/model.ts",
+      "types": "./lib_types/model.d.ts",
+      "import": "./lib_js/model.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

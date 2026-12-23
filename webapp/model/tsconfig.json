@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["lib/**/*.ts"],
+  "compilerOptions": {
+    "rootDir": "lib",
+    "outDir": "lib_js",
+    "declarationDir": "lib_types",
+    "types": []
+  }
+}

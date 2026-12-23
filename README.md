@@ -1,3 +1,9 @@
+#### TODO
+
+- .prettierignore
+- .gitignore
+- ci_verify.sh
+
 # Plunder - QA for webpages
 
 Playwright automates browsers using really
@@ -20,12 +26,12 @@ plunder -h
 
 ## CSS media query QA
 
-Pludering webpages with `--css-breakpoints` will use
-[LightningCSS](https://lightningcss.dev/) to capture screenshots on a
-CSS breakpoint and 1px outside of a CSS breakpoint.
+Pludering webpages with `--media-queries` will use
+[LightningCSS](https://lightningcss.dev/) to capture screenshots on CSS
+breakpoints found in your site's media queries.
 
 ```bash
-plunder --css-breakpoints --out-dir www_qa https://alistapart.com
+plunder --media-queries --out-dir www_qa https://alistapart.com
 ```
 
 Let's revisit the [LightningCSS website](https://lightningcss.dev/)

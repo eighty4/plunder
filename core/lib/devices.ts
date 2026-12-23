@@ -1,6 +1,6 @@
 import { devices } from 'playwright-core'
-import type { BrowserEngine, BrowserOptions } from './plunderBrowsers.ts'
-import type { CaptureScreenshotsOptions } from './screenshots/capture.ts'
+import type { BrowserEngine } from './plunderBrowsers.ts'
+import type { CaptureScreenshotsOptions } from './screenshots/captureScreenshots.ts'
 
 const defaultDeviceLabals: Readonly<Array<keyof typeof devices>> =
     Object.freeze([
@@ -24,19 +24,19 @@ export type DeviceDefinition =
           browser: BrowserEngine
           label: string
           type: 'desktop'
-          landscape: BrowserDefinition
+          landscape: DeviceBrowserDefinition
       }
     | {
           browser: BrowserEngine
           label: string
           type: 'mobile'
-          landscape: BrowserDefinition
-          portrait: BrowserDefinition
+          landscape: DeviceBrowserDefinition
+          portrait: DeviceBrowserDefinition
       }
 
-export type BrowserDefinition = {
-    deviceScaleFactor?: number
-    viewport?: {
+export type DeviceBrowserDefinition = {
+    deviceScaleFactor: number
+    viewport: {
         height: number
         width: number
     }
@@ -140,7 +140,7 @@ function buildDeviceDefinitions(
 ): Array<DeviceDefinition> {
     const result: Array<DeviceDefinition> = []
     for (const deviceLabel of deviceLabels) {
-        const primary = getBrowserOptions(deviceLabel)
+        const primary = getDeviceBrowserDefinition(deviceLabel)
         const landscapeLabel = deviceLabel + ' landscape'
         const browser: BrowserEngine = devices[deviceLabel].defaultBrowserType
         result.push(
@@ -149,7 +149,7 @@ function buildDeviceDefinitions(
                       browser,
                       label: deviceLabel as string,
                       type: 'mobile',
-                      landscape: getBrowserOptions(landscapeLabel),
+                      landscape: getDeviceBrowserDefinition(landscapeLabel),
                       portrait: primary,
                   }
                 : {
@@ -163,7 +163,9 @@ function buildDeviceDefinitions(
     return result
 }
 
-function getBrowserOptions(deviceLabel: keyof typeof devices): BrowserOptions {
+function getDeviceBrowserDefinition(
+    deviceLabel: keyof typeof devices,
+): DeviceBrowserDefinition {
     const descriptor = devices[deviceLabel]
     return {
         deviceScaleFactor: descriptor.deviceScaleFactor,

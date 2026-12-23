@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### WIP
+
+- CssBreakpoint and CssDimension removed from exports.
+
 ### Added
 
 - To enable the CLI to prompt when system dependencies are needed for
@@ -20,6 +24,7 @@
   to `InvalidCaptureLinksOptionsError`.
 - Renamings of all `CaptureProgress*` types to explicitly declare use for capturing
   screenshots with `CaptureScreenshotsProgress*` naming.
+- Renamed `BrowserDefinition` to `DeviceBrowserDefinition`
 
 ### Fixed
 
@@ -30,6 +35,7 @@
 ### Removed
 
 - Dropped `recursive` option from `CaptureScreenshotsOptions` and underlying feature.
+- Dropped `resolveCaptureManifest` from `plunder-core` and `plunder-core/web`.
 
 ## [v0.0.6] - 2025-07-03
 

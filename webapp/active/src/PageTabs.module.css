@@ -1,0 +1,36 @@
+.urlDialog {
+    border: none;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.urlForm {
+    margin: 0;
+}
+
+.urlInput {
+    height: 2rem;
+    width: 30rem;
+    padding: 0 0.25rem;
+}
+
+.urlTrigger {
+    height: 2rem;
+    background: rgb(81 157 102);
+    border: 1px solid rgb(206 219 197);
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 700;
+    font-family: monospace;
+
+    &:hover {
+        background: rgb(89 174 103);
+    }
+}
+
+.siteTabs {
+    & .siteTab {
+        border: 1px solid #eee;
+    }
+}

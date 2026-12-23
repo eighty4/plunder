@@ -7,19 +7,6 @@ export {
     checkAnchorHrefs,
 } from './captureLinks.ts'
 export {
-    type CaptureScreenshotManifest,
-    type DeviceScreenshots,
-    type MediaQueryBreakpoint,
-    type MediaQueryLocation,
-    type ScreenshotConfiguration,
-    resolveCaptureManifest,
-} from './captureManifest.ts'
-export {
-    type CssMediaQuery,
-    type CssBreakpoint,
-    type CssDimension,
-} from './cssParse.ts'
-export {
     type DeviceDefinition,
     getDefaultDeviceLabels,
     getDeviceLabelSearchMatches,
@@ -28,7 +15,14 @@ export {
 } from './devices.ts'
 export { type BrowserEngine, BrowserEngineValues } from './plunderBrowsers.ts'
 
-export type { CssCodeExcerpt } from './css/cssExports.ts'
+export * from './css/cssExports.ts'
+
+export type {
+    DeviceScreenshots,
+    CaptureScreenshotManifest,
+    ScreenshotConfiguration,
+    ScreenshotFilename,
+} from './manifest/manifestExports.ts'
 
 export * from './playwright/playwrightExports.ts'
 
@@ -40,7 +34,7 @@ export {
     InvalidCaptureOptionsError,
     UnspecifiedCaptureSourceError,
     validateCaptureScreenshotsOptions,
-} from './screenshots/capture.ts'
+} from './screenshots/captureScreenshots.ts'
 export { CaptureHookError, CaptureHookImportError } from './screenshots/hook.ts'
 export {
     type CaptureScreenshotsStep,
@@ -51,7 +45,6 @@ export {
     type CaptureScreenshotsProgressStarting,
 } from './screenshots/progress.ts'
 export {
-    type BreakpointCaptureRes,
     type CaptureWebSocket,
     type CaptureWebSocketOpts,
     type CaptureWebSocketReq,

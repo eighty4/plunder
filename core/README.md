@@ -11,7 +11,7 @@ plunder -h
 
 plunder links https://eighty4.tech
 
-plunder --css-breakpoints --out-dir www_qa https://eighty4.tech
+plunder --media-queries --out-dir www_qa https://eighty4.tech
 ```
 
 ## Dependent disclaimer

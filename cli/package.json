@@ -20,7 +20,7 @@
   "bin": "./lib_js/plunder.js",
   "scripts": {
     "build": "tsc --build",
-    "postbuild": "./prepare-dist.sh"
+    "build:dist": "./prepare-dist.sh"
   },
   "dependencies": {
     "@eighty4/plunder-core": "workspace:^",

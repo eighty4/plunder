@@ -1,13 +1,13 @@
 import type { Page } from 'playwright-core'
-import { findAllCss, type FindCssResult } from '../cssFind.ts'
-import { type CssMediaQuery, parseCssForMediaQueries } from '../cssParse.ts'
+import { findAllCss, type FindCssResult } from '../css/cssFind.ts'
+import { parseCssForMediaQueries, type ParsedCss } from '../css/cssParse.ts'
 import type { BrowserManager } from '../playwright/playwrightProcess.ts'
 import { getBaseHref } from '../url.ts'
-import type { CaptureScreenshotsOptions } from './capture.ts'
+import type { CaptureScreenshotsOptions } from './captureScreenshots.ts'
 import type { CaptureScreenshotsUpdater } from './updater.ts'
 
 export interface ParsePageResult {
-    mediaQueries: Array<CssMediaQuery>
+    css: Array<ParsedCss>
     url: string
 }
 
@@ -23,11 +23,7 @@ export async function parsePageForMediaQueries(
     } finally {
         await page.close()
     }
-    const { mediaQueries } = parseCssForMediaQueries(css)
-    return {
-        mediaQueries,
-        url,
-    }
+    return parseCssForMediaQueries(css)
 }
 
 export async function parsePagesForMediaQueries(

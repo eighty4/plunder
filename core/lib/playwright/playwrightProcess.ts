@@ -116,7 +116,10 @@ export class BrowserManager {
         const page = await (
             await this.#browser(browser, headless)
         ).newPage({
-            viewport: opts?.viewport,
+            viewport: {
+                height: opts?.viewport?.height || 720,
+                width: opts?.viewport?.width || 1280,
+            },
         })
         page.once('close', this.#onPageClose)
         return page

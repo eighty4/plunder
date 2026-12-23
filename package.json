@@ -7,7 +7,7 @@
   "homepage": "https://github.com/eighty4/plunder",
   "description": "Webpage QA tooling powered by Playwright",
   "license": "BSD-2-Clause",
-  "packageManager": "pnpm@12.14.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=26"
   },
@@ -19,11 +19,11 @@
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.14.0"
+      "version": "12.30.1"
     }
   },
   "devDependencies": {
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.3"
   },
   "scripts": {
     "fmt": "prettier --write .",

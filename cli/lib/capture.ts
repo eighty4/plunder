@@ -79,7 +79,7 @@ export async function captureScreenshotsCommand(
         const pad = '        '
         if (e instanceof UnspecifiedCaptureSourceError) {
             errorPrint(
-                'Screenshot capture must have a CSS breakpoint or device configured. Configure one of --css-breakpoints --device or --modern-devices.',
+                'Screenshot capture must have a CSS breakpoint or device configured. Configure one of --media-queries --device or --modern-devices.',
             )
         } else if (e instanceof InvalidCaptureOptionsError) {
             errorPrint(

@@ -7,7 +7,7 @@ import {
 } from 'node:http'
 import { type Duplex, Transform } from 'node:stream'
 import WebSocket, { WebSocketServer } from 'ws'
-import { type CssBreakpoint, type CssMediaQuery } from '../../cssParse.ts'
+import type { ParsedCss } from '../../css/cssParse.ts'
 import { type DeviceDefinition, getModernDevices } from '../../devices.ts'
 import { playwrightInstall } from '../../playwright/playwrightInstall.ts'
 import { BrowserManager } from '../../playwright/playwrightProcess.ts'
@@ -32,17 +32,9 @@ export type QueriedDevicesRes = {
 }
 
 export type MediaQueriesRes = {
-    type: 'media-queries'
+    type: 'css'
     url: string
-    mediaQueries: Array<CssMediaQuery>
-}
-
-export type BreakpointCaptureRes = {
-    type: 'breakpoint-capture'
-    url: string
-    breakpoint: CssBreakpoint
-    on: string
-    out: string
+    css: Array<ParsedCss>
 }
 
 export type DeviceCaptureRes = {
@@ -53,11 +45,7 @@ export type DeviceCaptureRes = {
 }
 
 export type CaptureWebSocketRes =
-    | DefaultDevicesRes
-    | QueriedDevicesRes
-    | MediaQueriesRes
-    | BreakpointCaptureRes
-    | DeviceCaptureRes
+    DefaultDevicesRes | QueriedDevicesRes | MediaQueriesRes | DeviceCaptureRes
 
 export type CaptureWebSocketOpts = {
     // WS port defaults to 7944
@@ -142,11 +130,11 @@ async function onOpenPage(
     url: string,
 ) {
     const page = await browsers.newPage('chromium', true)
-    const { mediaQueries } = await parsePageForMediaQueries(page, url)
+    const { css } = await parsePageForMediaQueries(page, url)
     send(ws, {
-        type: 'media-queries',
+        type: 'css',
         url,
-        mediaQueries,
+        css,
     })
 }
 
