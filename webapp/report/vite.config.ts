@@ -8,11 +8,6 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig, type PluginOption, type UserConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
-// Organization order
-//  Env / config / debug output
-//  Vite defineConfig export
-//  FS parsing .plunder out dir
-
 function parsePort(env: string): number | undefined {
     if (process.env[env]) {
         const port = parseInt(process.env[env], 10)

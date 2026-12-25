@@ -2,12 +2,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig, type PluginOption, type UserConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
-import { launchCaptureWebSocket } from '@eighty4/plunder-core'
-
-// Organization order
-//  Env / config / debug output
-//  Vite defineConfig export
-//  FS parsing .plunder out dir
+import { CaptureWebSocketBuilder } from '@eighty4/plunder-core'
 
 function parsePort(env: string): number | undefined {
     if (process.env[env]) {
@@ -35,22 +30,22 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
         case 'serve':
             const portOfWeb = parsePort('VITE_PORT')
             const portOfWS = parsePort('PLUNDER_WS_PORT') || 8123
-            await launchCaptureWebSocket({
-                port: portOfWS,
-                serveUI: false,
-            })
-            const seed = `globalThis['plunder']={mode:'active',port:${portOfWS}}`
+            await startWebSocket(portOfWS)
             return {
                 plugins: [
                     react(),
                     babel({ presets: [reactCompilerPreset()] }),
-                    plunderGlobalHtml(Promise.resolve(seed)),
+                    plunderGlobalHtml(
+                        Promise.resolve(
+                            `globalThis['plunder']={mode:'active',port:${portOfWS}}`,
+                        ),
+                    ),
                 ],
                 server: {
                     port: portOfWeb,
                     proxy: {
                         '/plundering': {
-                            target: `ws://localhost:${portOfWS}/plundering`,
+                            target: `ws://localhost:${portOfWS}`,
                             ws: true,
                         },
                     },
@@ -59,6 +54,21 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
             }
     }
 })
+
+async function startWebSocket(portOfWS: number) {
+    const startedFlag = Symbol.for('plunder-webapp-active.websocket-port')
+    if (globalThis[startedFlag] === portOfWS) {
+        console.debug('Plunder WebSocket API already running on', portOfWS)
+        return
+    } else if (globalThis[startedFlag]) {
+        console.error('Plunder WebSocket API running on unexpected port')
+        throw TypeError('config change requires killing and restarting `vite`')
+    } else {
+        console.debug('Plunder WebSocket API starting on', portOfWS)
+        new CaptureWebSocketBuilder().port(portOfWS).build()
+        globalThis[startedFlag] = portOfWS
+    }
+}
 
 // plugin that writes globalThis.plunder to HTML document
 function plunderGlobalHtml(seed: Promise<string>): PluginOption {

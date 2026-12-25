@@ -204,9 +204,6 @@ catalogs:
     '@vitejs/plugin-react':
       specifier: ^6.3.1
       version: 6.3.1
-    globals:
-      specifier: ^17.15.0
-      version: 17.15.0
     lightningcss:
       specifier: ^1.33.0
       version: 1.33.0
@@ -228,9 +225,6 @@ catalogs:
     react-dom:
       specifier: ^19.3.1
       version: 19.3.1
-    rxjs:
-      specifier: ^7.8.2
-      version: 7.8.2
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
@@ -267,9 +261,12 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@eighty4/plunder-webapp':
+      '@eighty4/plunder-webapp-active':
         specifier: workspace:^
-        version: link:../webapp.og
+        version: link:../webapp/active
+      '@eighty4/plunder-webapp-report':
+        specifier: workspace:^
+        version: link:../webapp/report
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -310,46 +307,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-
-  webapp.og:
-    dependencies:
-      '@eighty4/plunder-core':
-        specifier: workspace:^
-        version: link:../core
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.3.1(react@19.3.1)
-      rxjs:
-        specifier: 'catalog:'
-        version: 7.8.2
-    devDependencies:
-      '@playwright/test':
-        specifier: 'catalog:'
-        version: 1.66.0
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
-      '@vitejs/plugin-react':
-        specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12))
-      globals:
-        specifier: 'catalog:'
-        version: 17.15.0
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vite:
-        specifier: 'catalog:'
-        version: 8.4.2(@types/node@26.6.12)
-      vite-plugin-singlefile:
-        specifier: 'catalog:'
-        version: 2.3.4(vite@8.4.2(@types/node@26.6.12))
 
   webapp/active:
     dependencies:
@@ -1032,10 +989,6 @@ packages:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
-    engines: {node: '>=18'}
-
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -1207,9 +1160,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  rxjs@7.8.2:
-    resolution: {integrity: sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==}
-
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
@@ -1224,9 +1174,6 @@ packages:
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
-
-  tslib@2.8.1:
-    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
@@ -1708,8 +1655,6 @@ snapshots:
 
   gensync@1.0.0-beta.2: {}
 
-  globals@17.15.0: {}
-
   js-tokens@4.0.0: {}
 
   jsesc@3.1.0: {}
@@ -1853,10 +1798,6 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.4.0
       '@rolldown/binding-win32-x64-msvc': 1.4.0
 
-  rxjs@7.8.2:
-    dependencies:
-      tslib: 2.8.1
-
   scheduler@0.28.0: {}
 
   semver@6.3.2: {}
@@ -1867,8 +1808,6 @@ snapshots:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
-
-  tslib@2.8.1: {}
 
   typescript@7.0.2:
     optionalDependencies:

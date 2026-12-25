@@ -1,31 +1,36 @@
-// import { useMemo, useState } from 'react'
-import { PageTabs } from './PageTabs'
-import { PlunderSites, PlunderSocket } from './PlunderSites'
-// import { PlunderSites } from './PlunderSites.ts'
+import { useEffect, useState, type FC } from 'react'
+import { CaptureScreenshots } from './CaptureScreenshots.tsx'
+import { PageTabs } from './PageTabs.tsx'
 import styles from './PlunderActive.module.css'
+import {
+    E_PAGE_ACTIVE,
+    type OpenPage,
+    type PlunderSites,
+    type PageActiveEventDetail,
+} from './PlunderSites.ts'
 
-function PlunderActive() {
-    // const plundering = useMemo(() => {
-    //     return new PlunderSites(
-    //         'ws://localhost:5173/plundering',
-    //         onWebSocketEvent,
-    //     )
-    // }, [])
-    // const [_wsOpen, _setWsOpen] = useState<boolean>(false)
+export type PlunderActiveProps = {
+    plundering: PlunderSites
+}
 
-    // function onWebSocketEvent(e: string) {
-    //     setWsOpen(e === 'open')
-    // }
+const PlunderActive: FC<PlunderActiveProps> = ({ plundering }) => {
+    const [currentPage, setCurrentPage] = useState<OpenPage | null>(null)
+
+    useEffect(() => {
+        function onPageActive(e: CustomEvent<PageActiveEventDetail>) {
+            setCurrentPage(e.detail.page)
+        }
+        plundering.addEventListener(E_PAGE_ACTIVE, onPageActive)
+        return () => plundering.removeEventListener(E_PAGE_ACTIVE, onPageActive)
+    }, [plundering])
 
     return (
         <>
             <header className={styles.appHeader}>
-                <PageTabs
-                    plundering={new PlunderSites(PlunderSocket.create())}
-                />
+                <PageTabs plundering={plundering} />
             </header>
             <aside className={styles.foo}>
-                <div>asdf</div>
+                <CaptureScreenshots page={currentPage} />
             </aside>
         </>
     )

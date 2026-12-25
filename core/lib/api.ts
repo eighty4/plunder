@@ -15,6 +15,18 @@ export {
 } from './devices.ts'
 export { type BrowserEngine, BrowserEngineValues } from './plunderBrowsers.ts'
 
+export {
+    type CaptureWebSocket,
+    type CaptureWebSocketRecv,
+    type CaptureWebSocketRecvOpenPage,
+    type CaptureWebSocketSend,
+    type CaptureWebSocketSendDefaultDevices,
+    type CaptureWebSocketSendDeviceCapture,
+    type CaptureWebSocketSendMediaQueries,
+    type CaptureWebSocketSendQueriedDevices,
+    CaptureWebSocketBuilder,
+} from './active/activeExports.ts'
+
 export * from './css/cssExports.ts'
 
 export type {
@@ -44,15 +56,3 @@ export {
     type CaptureScreenshotsProgressParsingCss,
     type CaptureScreenshotsProgressStarting,
 } from './screenshots/progress.ts'
-export {
-    type CaptureWebSocket,
-    type CaptureWebSocketOpts,
-    type CaptureWebSocketReq,
-    type CaptureWebSocketRes,
-    type DefaultDevicesRes,
-    type DeviceCaptureRes,
-    type MediaQueriesRes,
-    type OpenPageReq,
-    type QueriedDevicesRes,
-    launchCaptureWebSocket,
-} from './screenshots/active/CaptureWebSocket.ts'

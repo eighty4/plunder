@@ -30,6 +30,9 @@
 }
 
 .siteTabs {
+    display: flex;
+    gap: 0.5rem;
+
     & .siteTab {
         border: 1px solid #eee;
     }

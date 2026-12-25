@@ -28,7 +28,8 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@eighty4/plunder-webapp": "workspace:^",
+    "@eighty4/plunder-webapp-active": "workspace:^",
+    "@eighty4/plunder-webapp-report": "workspace:^",
     "@types/node": "catalog:",
     "@types/nopt": "catalog:",
     "typescript": "catalog:"

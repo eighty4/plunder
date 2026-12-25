@@ -8,6 +8,16 @@ export {
 } from './devices.ts'
 export { type BrowserEngine, BrowserEngineValues } from './plunderBrowsers.ts'
 
+export type {
+    CaptureWebSocketRecv,
+    CaptureWebSocketRecvOpenPage,
+    CaptureWebSocketSend,
+    CaptureWebSocketSendDefaultDevices,
+    CaptureWebSocketSendDeviceCapture,
+    CaptureWebSocketSendMediaQueries,
+    CaptureWebSocketSendQueriedDevices,
+} from './active/activeExports.ts'
+
 export type * from './css/cssExports.ts'
 
 export type {
@@ -16,15 +26,3 @@ export type {
     ScreenshotConfiguration,
     ScreenshotFilename,
 } from './manifest/manifestExports.ts'
-
-export {
-    type CaptureWebSocket,
-    type CaptureWebSocketOpts,
-    type CaptureWebSocketReq,
-    type CaptureWebSocketRes,
-    type DefaultDevicesRes,
-    type DeviceCaptureRes,
-    type MediaQueriesRes,
-    type OpenPageReq,
-    type QueriedDevicesRes,
-} from './screenshots/active/CaptureWebSocket.ts'

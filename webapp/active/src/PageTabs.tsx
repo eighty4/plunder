@@ -1,12 +1,18 @@
-import { useEffect, useMemo, useState, type FC } from 'react'
+import {
+    useEffect,
+    useMemo,
+    useState,
+    type FC,
+    type KeyboardEvent,
+} from 'react'
+import styles from './PageTabs.module.css'
 import {
     OpenPage,
     OpenSite,
     PlunderSites,
     type NewSiteEventDetail,
     type NewSitePageEventDetail,
-} from './PlunderSites'
-import styles from './PageTabs.module.css'
+} from './PlunderSites.ts'
 
 export type PageTabsProps = {
     plundering: PlunderSites
@@ -26,6 +32,9 @@ export const PageTabs: FC<PageTabsProps> = ({ plundering }) => {
 
     const openUrlUI = openUrlInput ? (
         <OpenUrlInput
+            onCancel={() => {
+                if (siteHosts.length) setOpenUrlInput(false)
+            }}
             onUrl={url => {
                 plundering.openPage(url)
                 setOpenUrlInput(false)
@@ -61,17 +70,17 @@ const OpenUrlTrigger: FC<OpenUrlTriggerProps> = ({ onTrigger }) => {
 }
 
 type OpenUrlInputProps = {
+    onCancel: () => void
     onUrl: (url: URL) => void
 }
 
-const OpenUrlInput: FC<OpenUrlInputProps> = ({ onUrl }) => {
+const OpenUrlInput: FC<OpenUrlInputProps> = ({ onCancel, onUrl }) => {
     function onFocus(e: any) {
         let moveCursorPostProtocol = false
         if (e.target.value.length === 0) {
             e.target.value = 'https://'
             moveCursorPostProtocol = true
-        }
-        if (e.target.value === '' || e.target.value === 'https://') {
+        } else if (e.target.value === 'https://') {
             moveCursorPostProtocol = true
         }
         if (moveCursorPostProtocol) {
@@ -82,6 +91,11 @@ const OpenUrlInput: FC<OpenUrlInputProps> = ({ onUrl }) => {
     function onSubmit(e: any) {
         e.preventDefault()
         onUrl(new URL(e.target.elements.namedItem('url').value))
+    }
+    function onKeyUp(e: KeyboardEvent) {
+        if (e.code === 'Escape') {
+            onCancel()
+        }
     }
     function onPaste(e: any) {
         const fromClipboard = e.clipboardData.getData('text')
@@ -108,6 +122,7 @@ const OpenUrlInput: FC<OpenUrlInputProps> = ({ onUrl }) => {
                     name="url"
                     type="url"
                     required
+                    onKeyUp={onKeyUp}
                     onPaste={onPaste}
                     onFocus={onFocus}
                     onInput={onInput}

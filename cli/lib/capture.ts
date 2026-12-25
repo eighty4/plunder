@@ -4,14 +4,14 @@ import { createServer as createHttpServer } from 'node:http'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-    CaptureHookError,
-    CaptureHookImportError,
     type CaptureScreenshotsProgress,
     type CaptureScreenshotsOptions,
     type CaptureScreenshotsResult,
+    CaptureHookError,
+    CaptureHookImportError,
     captureScreenshots,
+    CaptureWebSocketBuilder,
     InvalidCaptureOptionsError,
-    launchCaptureWebSocket,
     UnspecifiedCaptureSourceError,
 } from '@eighty4/plunder-core'
 import { z } from 'zod'
@@ -40,7 +40,7 @@ export async function activeScreenshotCapture(
     await confirmActiveScreenCaptureBrowserInstalls(installOpts, headless)
     const modulePath = fileURLToPath(import.meta.url)
     const webappPath = resolve(modulePath, '../../webapp/index.html')
-    const webSocket = await launchCaptureWebSocket({ serveUI: webappPath })
+    const webSocket = new CaptureWebSocketBuilder().serveUI(webappPath).build()
     console.log('Plundering your webdev at http://localhost:' + webSocket.port)
     return new Promise(() => {})
 }
